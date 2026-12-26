@@ -749,6 +749,13 @@ mod tests {
     }
 
     #[test]
+    fn popsicle_supplies_weaver_s_system_libraries() {
+        let cfg = DeviceConfig::parse(include_str!("../../../devices/popsicle.toml")).unwrap();
+        let libraries = cfg.libraries.expect("Popsicle's Weaver needs libraries from the installed system");
+        assert_eq!(libraries.paths, ["/mnt/system/system/lib64/libvndksupport.so", "/mnt/system/system/lib64/bootstrap/libdl_android.so"]);
+    }
+
+    #[test]
     fn files_handed_over_name_their_accounts_a_mode_and_absolute_paths() {
         let with = |body: &str| DeviceConfig::parse(&format!("[device]\ncodename = \"x\"\n[[owners]]\n{body}\n"));
         let ok = with("user = \"system\"\ngroup = \"system\"\nmode = 0o664\npaths = [\"/dev/xiaomi-touch\"]").unwrap();

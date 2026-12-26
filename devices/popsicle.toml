@@ -43,6 +43,15 @@ mounted = ["persist"]
 [logd]
 libraries = ["/mnt/system/system/lib64/libsysutils.so", "/mnt/system/system/lib64/libcap.so"]
 
+# NXP Weaver loads the vendor libhardware, which needs libvndksupport and
+# its libdl_android dependency. Put the installed system's copies where
+# the recovery's loader can find them before the key programs start.
+[libraries]
+paths = [
+    "/mnt/system/system/lib64/libvndksupport.so",
+    "/mnt/system/system/lib64/bootstrap/libdl_android.so",
+]
+
 # What the phone's own init runs once the system has finished starting, as
 # kernel-post-boot in /vendor/etc/init/hw/init.qti.kernel.rc. The kernel
 # starts both CPU clusters on the performance governor, which holds them at
